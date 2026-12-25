@@ -40,8 +40,8 @@ configure<ApplicationExtension> {
     namespace = NEWPIPE_APPLICATION_ID_OLD
 
     defaultConfig {
-        applicationId = NEWPIPE_APPLICATION_ID_OLD
-        resValue("string", "app_name", "NewPipe")
+        applicationId = WILLARD_APPLICATION_ID
+        resValue("string", "app_name", "Willard Stream")
         minSdk {
             version = release(NEWPIPE_VERSION_SDK_MIN)
         }
@@ -57,6 +57,22 @@ configure<ApplicationExtension> {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        create("willardRelease") {
+            val keystorePath = System.getenv("WILLARD_KEYSTORE_PATH")
+
+            if (!keystorePath.isNullOrBlank()) {
+                storeFile = file(keystorePath)
+                storePassword = System.getenv("WILLARD_KEYSTORE_PASSWORD")
+                    ?: error("WILLARD_KEYSTORE_PASSWORD não configurada")
+                keyAlias = System.getenv("WILLARD_KEY_ALIAS")
+                    ?: error("WILLARD_KEY_ALIAS não configurado")
+                keyPassword = System.getenv("WILLARD_KEY_PASSWORD")
+                    ?: error("WILLARD_KEY_PASSWORD não configurada")
+            }
+        }
+    }
+
     buildTypes {
         debug {
             isDebuggable = true
@@ -64,17 +80,19 @@ configure<ApplicationExtension> {
             // suffix the app id and the app name with git branch name
             if (normalizedWorkingBranch.isEmpty() || workingBranch in defaultBranches) {
                 applicationIdSuffix = ".debug"
-                resValue("string", "app_name", "NewPipe Debug")
+                resValue("string", "app_name", "Willard Stream Debug")
             } else {
                 applicationIdSuffix = ".debug.$normalizedWorkingBranch"
-                resValue("string", "app_name", "NewPipe $workingBranch")
+                resValue("string", "app_name", "Willard Stream $workingBranch")
             }
         }
 
         release {
+            signingConfig = signingConfigs.getByName("willardRelease")
+
             System.getProperty("packageSuffix")?.let { suffix ->
                 applicationIdSuffix = suffix
-                resValue("string", "app_name", "NewPipe $suffix")
+                resValue("string", "app_name", "Willard Stream $suffix")
             }
             isMinifyEnabled = true
             isShrinkResources = true
@@ -92,10 +110,10 @@ configure<ApplicationExtension> {
             // suffix the app id and the app name with git branch name
             if (normalizedWorkingBranch.isEmpty() || workingBranch in defaultBranches) {
                 applicationIdSuffix = ".continuous"
-                resValue("string", "app_name", "NewPipe Continuous")
+                resValue("string", "app_name", "Willard Stream Continuous")
             } else {
                 applicationIdSuffix = ".continuous.$normalizedWorkingBranch"
-                resValue("string", "app_name", "NewPipe $workingBranch")
+                resValue("string", "app_name", "Willard Stream $workingBranch")
             }
         }
     }
@@ -120,6 +138,7 @@ configure<ApplicationExtension> {
 
     androidResources {
         generateLocaleConfig = true
+        localeFilters.addAll(listOf("en", "en-rGB", "pt", "pt-rBR", "pt-rPT"))
     }
 
     buildFeatures {

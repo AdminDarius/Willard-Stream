@@ -12,4 +12,5 @@ const val NEWPIPE_VERSION_CODE = 1018
 const val NEWPIPE_VERSION_NAME = "0.29.4"
 
 const val NEWPIPE_APPLICATION_ID_OLD = "org.schabi.newpipe"
+const val WILLARD_APPLICATION_ID = "br.com.willard.stream"
 const val NEWPIPE_APPLICATION_ID_NEW = "net.newpipe.app"
