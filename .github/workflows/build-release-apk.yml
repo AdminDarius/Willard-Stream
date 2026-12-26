@@ -16,6 +16,10 @@ jobs:
         with:
           ref: willard
 
+      - name: Checkout Willard NewPipeExtractor
+        run: |
+          git clone --depth 1 --branch willard/visionos-potoken-v0272 https://github.com/AdminDarius/NewPipeExtractor-audit.git ../NewPipeExtractor-audit
+
       - name: Setup Java
         uses: actions/setup-java@v5
         with:
